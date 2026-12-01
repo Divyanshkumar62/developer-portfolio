@@ -1,0 +1,5 @@
+day.mp3 — "Gentle breeze and birds singing" (a Blackcap and a Chaffinch) by ezwa.
+Source: https://commons.wikimedia.org/wiki/File:Gentle_breeze_and_birds_singing.ogg
+License: public domain (no attribution required; credited anyway). MP3 is Wikimedia Commons' own transcode.
+
+Night ambience (wind and crickets) is generated in the browser with the Web Audio API: no audio file.

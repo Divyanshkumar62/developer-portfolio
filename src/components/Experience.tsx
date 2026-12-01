@@ -1,94 +1,105 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Calendar, MapPin, Briefcase } from 'lucide-react';
+
+interface ExperienceItem {
+  id: string;
+  company: string;
+  role: string;
+  badge: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+}
+
+const experiences: ExperienceItem[] = [
+  {
+    id: 'stapubox',
+    company: 'StapuBox',
+    role: 'Backend + QA Intern',
+    badge: 'Internship',
+    period: 'Oct 2025 – Present',
+    summary:
+      'Production backend and QA for a sports platform: Spring Boot microservices, performance fixes, and the tests that keep them fixed.',
+    highlights: [
+      'Cut p95 latency of a high-traffic write API by 4x in production and took its load-test failure rate from 80% to 0% by moving a slow fan-out onto a guarded async thread pool.',
+      'Made a chat membership API over 100x faster in production (median ~14s to ~0.1s) and eliminated the service’s most frequent recurring error.',
+      'Designed an asynchronous share-preview image service spanning 4 microservices with caching and backfill; parallel fetching cut worst-case render time by more than half.',
+      'Built tournament registration and payments, integrating the Razorpay payment gateway, with early-bird pricing and pass-based entry.',
+      'Built a WhatsApp Business notification channel across two providers: templates, delivery-status webhooks, opt-outs, and segmented bulk campaigns.',
+      'Covered the features I shipped with JUnit 5 and Mockito tests, k6 load tests, and Maestro mobile end-to-end flows.',
+    ],
+  },
+  {
+    id: 'swednet',
+    company: 'Swednet',
+    role: 'Software Developer Intern',
+    badge: 'Internship',
+    period: 'May 2025 – Jul 2025',
+    summary: 'Built Beautify, a salon-booking product for web and Android, from first screen to release.',
+    highlights: [
+      'Built Beautify, a salon-booking app for web and Android, with React, TypeScript, Supabase, and Node.js.',
+      'Shipped the web and Android versions within a 6-week timeline.',
+      'Integrated Supabase authentication with the Node.js API layer.',
+    ],
+  },
+];
 
 const Experience: React.FC = () => {
-  const experiences = [
-    {
-      title: "Backend + QA Intern",
-      company: "Stapubox",
-      period: "Oct 2025 – Present",
-      location: "Greater Noida",
-      type: "Remote",
-      description: [
-        "Developed backend services in Spring Boot, including WhatsApp integration and scalable CRUD APIs.",
-        "Optimized database structure and query patterns, reducing redundant DB calls by 55% and improving overall system performance.",
-        "Designed and executed QA test cases, performed integration testing on new features and webhooks, ensuring platform stability before deployments."
-      ]
-    },
-    {
-      title: "Frontend Developer Intern",
-      company: "Swednet",
-      period: "May 2025 – Jul 2025",
-      location: "Estonia",
-      type: "Remote",
-      description: [
-        "Built Beautify, a salon-booking web platform using React, Redux, Tailwind CSS, and TypeScript.",
-        "Integrated Supabase authentication and Node.js APIs; improved load time and UI responsiveness.",
-        "Delivered complete web + Android app prototype (Capacitor) within a 6-week release cycle."
-      ]
-    }
-  ];
-
   return (
-    <section id="experience" className="py-20 bg-transparent relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="heading-xl inline-block relative">
-            Experience
-            <div className="absolute -bottom-2 left-0 w-full h-1 bg-text-primary/30 rounded-full" />
-          </h2>
-        </motion.div>
+    <section className="content-section" id="experience" aria-labelledby="experience-title">
+      <div className="content-inner">
+        <p className="section-kicker">Where I’ve worked</p>
+        <h2 id="experience-title">Experience</h2>
+        <p className="content-intro">
+          Production backend work at a sports platform, and a full product shipped end to end.
+        </p>
 
-        <div className="space-y-12">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="glass-card p-8 bg-surface-strong/30 hover:border-text-primary/30 transition-all duration-300 relative group shimmer-container"
-            >
-              <div className="shimmer-effect" />
-              <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-                <div>
-                  <h3 className="text-2xl font-bold text-text-primary mb-1 group-hover:translate-x-1 transition-transform">
-                    {exp.title}
-                  </h3>
-                  <p className="text-xl text-text-secondary font-medium">{exp.company}</p>
+        {experiences.map((exp) => (
+          <details
+            key={exp.id}
+            className="experience-feature"
+            aria-label={`${exp.company} internship details`}
+            open
+          >
+            <summary className="experience-card-summary">
+              <div className="experience-content">
+                <div className="experience-heading">
+                  <div>
+                    <h3 className="experience-company" id={exp.id}>
+                      {exp.company}
+                    </h3>
+                    <p className="experience-role">{exp.role}</p>
+                  </div>
+                  <span className="experience-badge">{exp.badge}</span>
                 </div>
-                <div className="flex flex-wrap gap-4 text-sm text-text-tertiary">
-                  <div className="flex items-center gap-1.5">
-                    <Calendar size={16} />
-                    {exp.period}
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <MapPin size={16} />
-                    {exp.location}
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Briefcase size={16} />
-                    {exp.type}
-                  </div>
-                </div>
+                <p className="experience-dates">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.7" />
+                    <path d="M16 3v4M8 3v4M3 10h18" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                  </svg>
+                  {exp.period}
+                </p>
+                <p className="experience-summary">{exp.summary}</p>
+                <span className="experience-hint">
+                  <span>View internship highlights</span>
+                </span>
               </div>
-
-              <ul className="space-y-4">
-                {exp.description.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-text-secondary leading-relaxed">
-                    <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-text-primary shrink-0 shadow-[0_0_8px_rgba(162,238,222,0.8)]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
+              <svg className="experience-card-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="m9 5 7 7-7 7"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </summary>
+            <ol className="experience-points">
+              {exp.highlights.map((point, i) => (
+                <li key={i}>{point}</li>
+              ))}
+            </ol>
+          </details>
+        ))}
       </div>
     </section>
   );

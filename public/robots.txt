@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://divyansh-kumar-portfolio.vercel.app/sitemap.xml

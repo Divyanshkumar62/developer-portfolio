@@ -14,10 +14,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
-          'vendor-framer': ['framer-motion', 'motion'],
-          'vendor-three': ['three', '@react-three/fiber', '@react-three/drei'],
-          'vendor-particles': ['@tsparticles/engine', '@tsparticles/react', '@tsparticles/slim'],
-          'vendor-ui': ['lucide-react', 'clsx', 'tailwind-merge', 'class-variance-authority'],
         },
       },
     },

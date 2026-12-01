@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 .env
 .bolt
+desktop.ini
+.gravitas/

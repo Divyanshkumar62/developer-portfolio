@@ -4,9 +4,49 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Divyansh Kumar | Developer Portfolio</title>
+    <meta name="theme-color" content="#f5f0e4" />
+    <title>Divyansh Kumar — Backend Developer (Java, Spring Boot)</title>
+    <meta name="description" content="Divyansh Kumar, backend developer working in Java and Spring Boot: production services, a double-entry payments ledger, and merged open-source contributions to Spring Cloud, WireMock and Kroxylicious." />
+    <link rel="canonical" href="https://divyansh-kumar-portfolio.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://divyansh-kumar-portfolio.vercel.app/" />
+    <meta property="og:title" content="Divyansh Kumar — Backend Developer (Java, Spring Boot)" />
+    <meta property="og:description" content="Production Spring Boot services, a double-entry payments ledger, and merged open-source contributions." />
+    <meta property="og:image" content="https://divyansh-kumar-portfolio.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // The hero landscape (the LCP element) is a CSS background, which the browser finds late. Start fetching the
+      // right one (day or night, same rule as the theme) from <head>, at high priority.
+      // Desktop only: on phones the landscape sits behind a fade, and on slow mobile networks the preload would
+      // compete with the JavaScript that draws the text.
+      (function () {
+        if (!matchMedia('(min-width: 701px)').matches) return;
+        var dark = false;
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          dark = saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches);
+        } catch (e) {}
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = dark ? '/spring-night.webp' : '/spring-hero.webp';
+        link.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(link);
+      })();
+    </script>
   </head>
   <body>
+    <script>
+      // Before first paint, so dark mode never flashes light: saved choice, else the OS preference.
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.body.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
