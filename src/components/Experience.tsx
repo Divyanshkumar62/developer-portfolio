@@ -8,12 +8,14 @@ interface ExperienceItem {
   period: string;
   summary: string;
   highlights: string[];
+  link?: { label: string; url: string };
 }
 
 const experiences: ExperienceItem[] = [
   {
     id: 'stapubox',
     company: 'StapuBox',
+    link: { label: 'Check it out on Play Store', url: 'https://play.google.com/store/apps/details?id=com.stapubox.stapubox' },
     role: 'Backend + QA Intern',
     badge: 'Internship',
     period: 'Oct 2025 – Present',
@@ -98,6 +100,14 @@ const Experience: React.FC = () => {
                 <li key={i}>{point}</li>
               ))}
             </ol>
+            {exp.link && (
+              <a className="outline-cta experience-link" href={exp.link.url} target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M4.2 2.6 13.4 12l-9.2 9.4c-.3-.2-.5-.6-.5-1V3.6c0-.4.2-.8.5-1Zm10.6 10.8 2.4 2.4-10.7 6.1 8.3-8.5Zm3.8-3.1 2.4 1.4c.8.5.8 1.6 0 2.1l-2.4 1.4-2.6-2.7 2.6-2.2ZM6.5 2.1l10.7 6.1-2.4 2.4-8.3-8.5Z" />
+                </svg>
+                {exp.link.label} <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </details>
         ))}
       </div>

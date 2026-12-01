@@ -101,10 +101,6 @@ header {
   transition: background 0.5s, border-color 0.5s;
 }
 
-.nav-label-short {
-  display: none;
-}
-
 .top-nav a {
   position: relative;
   padding: 9px 12px;
@@ -1263,40 +1259,6 @@ body.dark .skill-card {
     justify-content: flex-start;
     padding-left: 12px;
   }
-  .top-nav {
-    max-width: calc(100vw - 76px);
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-  }
-  .top-nav::-webkit-scrollbar {
-    display: none;
-  }
-  .top-nav {
-    padding: 4px 6px;
-  }
-  .top-nav a {
-    padding: 9px 7px;
-    font-size: 9px;
-    letter-spacing: 0.08em;
-  }
-  /* Short labels at phone width (full label stays in the accessible name via aria-label). */
-  .nav-label-full {
-    display: none;
-  }
-  .nav-label-short {
-    display: inline;
-  }
-  /* The brand name is the hero itself; dropping "Home" lets the other links fit at phone width. */
-  .top-nav a[href="#home"] {
-    display: none;
-  }
-  /* If links still overflow, fade the edge so it reads as scrollable instead of cut off. */
-  .top-nav {
-    gap: 0;
-    -webkit-mask-image: linear-gradient(90deg, #000 95%, transparent);
-    mask-image: linear-gradient(90deg, #000 95%, transparent);
-  }
   .toggle {
     right: 14px;
     top: 0;
@@ -1332,11 +1294,6 @@ body.dark .skill-card {
   }
 }
 
-@media (max-width: 380px) {
-  .top-nav a {
-    padding: 9px 5px;
-  }
-}
 
 
 /* ---------- Projects: feature scenes (screenshot + story panel, alternating sides) ---------- */
@@ -1500,7 +1457,7 @@ body.dark .scene-panel {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 18px;
 }
 
 .scene-actions a {
@@ -1708,10 +1665,10 @@ body.dark .scene-panel {
 }
 
 @media (max-width: 700px) {
-  /* Under the theme toggle on phones, so the navigation keeps its full width. */
+  /* Phones: beside the theme toggle (the navigation collapses into one pill on the left). */
   .sound-toggle {
-    right: 14px;
-    top: 48px;
+    right: 62px;
+    top: 0;
     width: 40px;
     height: 40px;
     justify-content: center;
@@ -1783,7 +1740,7 @@ body.dark .scene-panel {
 }
 
 .scene-stage.is-3d .tech-list {
-  margin: 8px 0 10px;
+  margin: 18px 0 0;
 }
 
 
@@ -1848,5 +1805,136 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .scene-media::after {
     display: none;
+  }
+}
+
+
+/* ---------- Project panels: breathing room between outcomes, tech chips and buttons ---------- */
+.scene-panel .tech-list {
+  margin: 20px 0 0;
+}
+
+/* ---------- Theme switch: circle reveal (View Transitions API, see Navbar.tsx) ---------- */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+.toggle svg {
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Experience: Play Store link ---------- */
+.experience-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 6px;
+  padding: 11px 18px;
+  font-size: 13px;
+}
+
+/* ---------- Phone header: one pill with the current section + a dropdown of every section ---------- */
+.nav-menu-button {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  header {
+    top: 12px;
+    padding: 0 14px;
+    justify-content: flex-start;
+  }
+  .nav-menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid color-mix(in srgb, var(--accent) 23%, transparent);
+    border-radius: 99px;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--paper) 78%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .nav-menu-chevron {
+    transition: transform 0.25s;
+  }
+  header.is-menu-open .nav-menu-chevron {
+    transform: rotate(180deg);
+  }
+  /* The link list becomes a dropdown under the pill. */
+  .top-nav {
+    position: absolute;
+    top: 48px;
+    left: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-width: 200px;
+    padding: 6px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--ink) 16%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+  header.is-menu-open .top-nav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .top-nav a {
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+  .top-nav a:after {
+    display: none;
+  }
+  .top-nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  /* Skills cards slide in from the sides on phones; keep that from causing sideways scroll. */
+  .skills-section {
+    overflow-x: clip;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-nav,
+  .nav-menu-chevron {
+    transition: none;
   }
 }

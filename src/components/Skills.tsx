@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { loadMotion } from '../lib/motion';
 
 const marqueeLogos = [
   { src: '/assets/skills/java.svg', label: 'Java' },
@@ -108,6 +109,36 @@ const skillCards = [
 ];
 
 const Skills: React.FC = () => {
+  const gridRef = useRef<HTMLDivElement | null>(null);
+
+  // Phones only, and only once: each card slides in from alternating sides as it scrolls into view.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    let cancelled = false;
+    let revert = () => {};
+    loadMotion().then(({ gsap }) => {
+      if (cancelled) return;
+      const mm = gsap.matchMedia();
+      mm.add('(max-width: 700px) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray<HTMLElement>('.skill-card', grid).forEach((card, i) => {
+          gsap.from(card, {
+            x: i % 2 === 0 ? -56 : 56,
+            autoAlpha: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: card, start: 'top 90%', once: true },
+          });
+        });
+      });
+      revert = () => mm.revert();
+    });
+    return () => {
+      cancelled = true;
+      revert();
+    };
+  }, []);
+
   return (
     <section className="skills-section" id="skills" aria-labelledby="skills-title">
       <div className="skills-inner">
@@ -138,7 +169,7 @@ const Skills: React.FC = () => {
           </div>
         </div>
 
-        <div className="skill-grid">
+        <div className="skill-grid" ref={gridRef}>
           {skillCards.map((card) => (
             <article key={card.kicker} className="skill-card">
               <div className="skill-card-top">

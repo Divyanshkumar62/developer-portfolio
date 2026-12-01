@@ -208,7 +208,6 @@ const Projects: React.FC = () => {
       <div className="content-inner">
         <p className="section-kicker">Things I’ve built</p>
         <h2 id="projects-title">Projects</h2>
-        <p className="content-intro">Three projects in depth, and a few more below.</p>
 
         <div className="scene-stage" ref={stageRef}>
         {features.map((f, i) => (
